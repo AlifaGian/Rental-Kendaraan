@@ -1,4 +1,4 @@
-# 🚗 Rental-Knedaraan
+# 🚗 Rental-Kendaraan
 
 > **Tugas Besar Struktur Data 2026** — Sistem Manajemen Armada & Penyewaan Kendaraan berbasis **Multi Linked List (1-to-N)** dalam bahasa C++.
 
