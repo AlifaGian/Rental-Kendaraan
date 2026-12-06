@@ -1,20 +1,20 @@
 #include "../header/rental.h"
 
 void createList(ListParent &L) {
-    L.first = NIL;
+    L.first = nullptr;
 }
 
 adrParent createParent(string idKategori, string namaKategori) {
     adrParent P = new ElmParent;
     P->info.idKategori = idKategori;
     P->info.namaKategori = namaKategori;
-    P->next = NIL;
-    P->firstChild = NIL;
+    P->next = nullptr;
+    P->firstChild = nullptr;
     return P;
 }
 
 void insertParent(ListParent &L, adrParent P) {
-    if (findParent(L, P->info.idKategori) != NIL) {
+    if (findParent(L, P->info.idKategori) != nullptr) {
         cout << "Gagal: ID Kategori sudah ada.\n";
         delete P;
         return;
@@ -25,31 +25,31 @@ void insertParent(ListParent &L, adrParent P) {
 
 adrParent findParent(ListParent L, string idKategori) {
     adrParent P = L.first;
-    while (P != NIL) {
+    while (P != nullptr) {
         if (P->info.idKategori == idKategori) return P;
         P = P->next;
     }
-    return NIL;
+    return nullptr;
 }
 
 void deleteParent(ListParent &L, string idKategori) {
-    adrParent P = L.first, prev = NIL;
-    while (P != NIL && P->info.idKategori != idKategori) {
+    adrParent P = L.first, prev = nullptr;
+    while (P != nullptr && P->info.idKategori != idKategori) {
         prev = P;
         P = P->next;
     }
-    if (P == NIL) {
+    if (P == nullptr) {
         cout << "Kategori tidak ditemukan.\n";
         return;
     }
 
-    while (P->firstChild != NIL) {
+    while (P->firstChild != nullptr) {
         adrChild temp = P->firstChild;
         P->firstChild = temp->next;
         delete temp;
     }
 
-    if (prev == NIL) L.first = P->next;
+    if (prev == nullptr) L.first = P->next;
     else prev->next = P->next;
 
     cout << "Kategori " << P->info.namaKategori << " berhasil dihapus.\n";
@@ -57,12 +57,12 @@ void deleteParent(ListParent &L, string idKategori) {
 }
 
 void printParent(ListParent L) {
-    if (L.first == NIL) {
+    if (L.first == nullptr) {
         cout << "Data kategori kosong.\n";
         return;
     }
     adrParent P = L.first;
-    while (P != NIL) {
+    while (P != nullptr) {
         cout << "[" << P->info.idKategori << "] " << P->info.namaKategori << "\n";
         P = P->next;
     }
@@ -73,12 +73,12 @@ adrChild createChild(string platNomor, string namaKendaraan, int hargaSewa) {
     C->info.platNomor = platNomor;
     C->info.namaKendaraan = namaKendaraan;
     C->info.hargaSewa = hargaSewa;
-    C->next = NIL;
+    C->next = nullptr;
     return C;
 }
 
 void insertChild(adrParent P, adrChild C) {
-    if (P == NIL || findChild(P, C->info.platNomor) != NIL) {
+    if (P == nullptr || findChild(P, C->info.platNomor) != nullptr) {
         cout << "Gagal: Kategori tidak ada atau plat nomor duplikat.\n";
         delete C;
         return;
@@ -88,31 +88,31 @@ void insertChild(adrParent P, adrChild C) {
 }
 
 adrChild findChild(adrParent P, string platNomor) {
-    if (P == NIL) return NIL;
+    if (P == nullptr) return nullptr;
     adrChild C = P->firstChild;
-    while (C != NIL) {
+    while (C != nullptr) {
         if (C->info.platNomor == platNomor) return C;
         C = C->next;
     }
-    return NIL;
+    return nullptr;
 }
 
 void deleteChild(adrParent P, string platNomor) {
-    if (P == NIL || P->firstChild == NIL) {
+    if (P == nullptr || P->firstChild == nullptr) {
         cout << "Data kendaraan kosong.\n";
         return;
     }
-    adrChild C = P->firstChild, prev = NIL;
-    while (C != NIL && C->info.platNomor != platNomor) {
+    adrChild C = P->firstChild, prev = nullptr;
+    while (C != nullptr && C->info.platNomor != platNomor) {
         prev = C;
         C = C->next;
     }
-    if (C == NIL) {
+    if (C == nullptr) {
         cout << "Kendaraan tidak ditemukan.\n";
         return;
     }
 
-    if (prev == NIL) P->firstChild = C->next;
+    if (prev == nullptr) P->firstChild = C->next;
     else prev->next = C->next;
 
     cout << "Kendaraan " << C->info.namaKendaraan << " berhasil dihapus.\n";
@@ -120,16 +120,16 @@ void deleteChild(adrParent P, string platNomor) {
 }
 
 void printChild(adrParent P) {
-    if (P == NIL) {
+    if (P == nullptr) {
         cout << "Kategori tidak ditemukan.\n";
         return;
     }
     adrChild C = P->firstChild;
-    if (C == NIL) {
+    if (C == nullptr) {
         cout << "   (Belum ada kendaraan)\n";
         return;
     }
-    while (C != NIL) {
+    while (C != nullptr) {
         cout << "   -> " << C->info.platNomor << " | "
              << C->info.namaKendaraan << " | Rp" << C->info.hargaSewa << "/hari\n";
         C = C->next;
@@ -137,12 +137,12 @@ void printChild(adrParent P) {
 }
 
 void printAll(ListParent L) {
-    if (L.first == NIL) {
+    if (L.first == nullptr) {
         cout << "Data rental masih kosong.\n";
         return;
     }
     adrParent P = L.first;
-    while (P != NIL) {
+    while (P != nullptr) {
         cout << "\n[" << P->info.idKategori << "] " << P->info.namaKategori << "\n";
         printChild(P);
         P = P->next;

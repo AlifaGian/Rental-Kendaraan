@@ -55,14 +55,14 @@ int main() {
             insertParent(L, createParent(idKat, namaKat));
         } else if (pilih == 4) {
             P = cariKategori(L);
-            if (P != NIL) cout << "Ditemukan: [" << P->info.idKategori << "] " << P->info.namaKategori << "\n";
+            if (P != nullptr) cout << "Ditemukan: [" << P->info.idKategori << "] " << P->info.namaKategori << "\n";
             else cout << "Kategori tidak ditemukan.\n";
         } else if (pilih == 5) {
             cout << "ID Kategori yang dihapus: "; getline(cin, idKat);
             deleteParent(L, idKat);
         } else if (pilih == 6) {
             P = cariKategori(L);
-            if (P == NIL) {
+            if (P == nullptr) {
                 cout << "Kategori tidak ditemukan.\n";
             } else {
                 cout << "Plat Nomor     : "; getline(cin, plat);
@@ -74,7 +74,7 @@ int main() {
             printChild(cariKategori(L));
         } else if (pilih == 8) {
             P = cariKategori(L);
-            if (P == NIL) {
+            if (P == nullptr) {
                 cout << "Kategori tidak ditemukan.\n";
             } else {
                 cout << "Plat Nomor yang dihapus: "; getline(cin, plat);
