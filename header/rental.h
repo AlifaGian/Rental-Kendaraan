@@ -13,9 +13,7 @@ typedef struct ElmChild *adrChild;
 struct Kendaraan {
     string platNomor;
     string namaKendaraan;
-    int tahun;
     int hargaSewa;
-    bool tersedia;
 };
 
 struct ElmChild {
@@ -44,5 +42,13 @@ void insertParent(ListParent &L, adrParent P);
 adrParent findParent(ListParent L, string idKategori);
 void deleteParent(ListParent &L, string idKategori);
 void printParent(ListParent L);
+
+adrChild createChild(string platNomor, string namaKendaraan, int hargaSewa);
+void insertChild(adrParent P, adrChild C);
+adrChild findChild(adrParent P, string platNomor);
+void deleteChild(adrParent P, string platNomor);
+void printChild(adrParent P);
+
+void printAll(ListParent L);
 
 #endif
