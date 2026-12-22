@@ -1,23 +1,16 @@
-#ifndef RENTAL_H
-#define RENTAL_H
+#ifndef RENTAL_H_INCLUDED
+#define RENTAL_H_INCLUDED
 
 #include <iostream>
-#include <string>
-using namespace std;
+#define Nil NULL
 
-typedef struct ElmParent *adrParent;
-typedef struct ElmChild *adrChild;
+using namespace std;
 
 struct Kendaraan {
     string platNomor;
     string namaKendaraan;
-    int hargaSewa;
+    int hargaDasar;
     int kondisi;
-};
-
-struct ElmChild {
-    Kendaraan info;
-    adrChild next;
 };
 
 struct Kategori {
@@ -25,8 +18,19 @@ struct Kategori {
     string namaKategori;
 };
 
+typedef Kategori infotypeKategori;
+typedef Kendaraan infotypeKendaraan;
+
+typedef struct ElmParent *adrParent;
+typedef struct ElmChild *adrChild;
+
+struct ElmChild {
+    infotypeKendaraan info;
+    adrChild next;
+};
+
 struct ElmParent {
-    Kategori info;
+    infotypeKategori info;
     adrParent next;
     adrChild firstChild;
 };
@@ -35,23 +39,26 @@ struct ListParent {
     adrParent first;
 };
 
-void createList(ListParent &L);
-adrParent createParent(string idKategori, string namaKategori);
-void insertParent(ListParent &L, adrParent P);
-adrParent findParent(ListParent L, string idKategori);
-void deleteParent(ListParent &L, string idKategori);
-void printParent(ListParent L);
+void inisialisasiRental(ListParent &L);
 
-adrChild createChild(string platNomor, string namaKendaraan, int hargaSewa, int kondisi);
-void insertChild(adrParent P, adrChild C);
-adrChild findChild(adrParent P, string platNomor);
-void deleteChild(adrParent P, string platNomor);
-void printChild(adrParent P);
+adrParent buatKategori(string idKategori, string namaKategori);
+void dealokasiKategori(adrParent P);
+void tambahKategori(ListParent &L, adrParent P);
+adrParent cariKategori(ListParent L, string idKategori);
+void hapusKategori(ListParent &L, string idKategori);
+void tampilKategori(ListParent L);
 
-int hargaSaatIni(Kendaraan X);
+adrChild buatKendaraan(string platNomor, string namaKendaraan, int hargaDasar, int kondisi);
+void dealokasiKendaraan(adrChild C);
+void tambahKendaraan(adrParent P, adrChild C);
+adrChild cariKendaraan(adrParent P, string platNomor);
+void hapusKendaraan(adrParent P, string platNomor);
+void tampilKendaraan(adrParent P);
+
+void tampilSemuaData(ListParent L);
+
+int hitungHargaSewa(infotypeKendaraan k);
 int sewaKendaraan(adrParent P, string platNomor);
-int hargaSaatIni(Kendaraan X);
+void rekomendasiBudget(ListParent L, int budget);
 
-void printAll(ListParent L);
-
-#endif
+#endif // RENTAL_H_INCLUDED
