@@ -1,15 +1,15 @@
 #include "../header/rental.h"
 
 void inisialisasiRental(ListParent &L) {
-    L.first = Nil;
+    L.first = nullptr;
 }
 
 adrParent buatKategori(string idKategori, string namaKategori) {
     adrParent P = new ElmParent;
     P->info.idKategori = idKategori;
     P->info.namaKategori = namaKategori;
-    P->next = Nil;
-    P->firstChild = Nil;
+    P->next = nullptr;
+    P->firstChild = nullptr;
     return P;
 }
 
@@ -18,7 +18,7 @@ void dealokasiKategori(adrParent P) {
 }
 
 void tambahKategori(ListParent &L, adrParent P) {
-    if (cariKategori(L, P->info.idKategori) != Nil) {
+    if (cariKategori(L, P->info.idKategori) != nullptr) {
         cout << "Gagal: ID Kategori sudah ada." << endl;
         dealokasiKategori(P);
     } else {
@@ -29,35 +29,35 @@ void tambahKategori(ListParent &L, adrParent P) {
 
 adrParent cariKategori(ListParent L, string idKategori) {
     adrParent P = L.first;
-    while (P != Nil) {
+    while (P != nullptr) {
         if (P->info.idKategori == idKategori) {
             return P;
         }
         P = P->next;
     }
-    return Nil;
+    return nullptr;
 }
 
 void hapusKategori(ListParent &L, string idKategori) {
     adrParent P = L.first;
-    adrParent prev = Nil;
+    adrParent prev = nullptr;
     adrChild temp;
 
-    while (P != Nil && P->info.idKategori != idKategori) {
+    while (P != nullptr && P->info.idKategori != idKategori) {
         prev = P;
         P = P->next;
     }
 
-    if (P == Nil) {
+    if (P == nullptr) {
         cout << "Kategori tidak ditemukan." << endl;
     } else {
-        while (P->firstChild != Nil) {
+        while (P->firstChild != nullptr) {
             temp = P->firstChild;
             P->firstChild = temp->next;
             dealokasiKendaraan(temp);
         }
 
-        if (prev == Nil) {
+        if (prev == nullptr) {
             L.first = P->next;
         } else {
             prev->next = P->next;
@@ -70,10 +70,10 @@ void hapusKategori(ListParent &L, string idKategori) {
 
 void tampilKategori(ListParent L) {
     adrParent P = L.first;
-    if (P == Nil) {
+    if (P == nullptr) {
         cout << "Data kategori kosong." << endl;
     } else {
-        while (P != Nil) {
+        while (P != nullptr) {
             cout << "[" << P->info.idKategori << "] " << P->info.namaKategori << endl;
             P = P->next;
         }
@@ -86,7 +86,7 @@ adrChild buatKendaraan(string platNomor, string namaKendaraan, int hargaDasar, i
     C->info.namaKendaraan = namaKendaraan;
     C->info.hargaDasar = hargaDasar;
     C->info.kondisi = kondisi;
-    C->next = Nil;
+    C->next = nullptr;
     return C;
 }
 
@@ -95,7 +95,7 @@ void dealokasiKendaraan(adrChild C) {
 }
 
 void tambahKendaraan(adrParent P, adrChild C) {
-    if (P == Nil || cariKendaraan(P, C->info.platNomor) != Nil) {
+    if (P == nullptr || cariKendaraan(P, C->info.platNomor) != nullptr) {
         cout << "Gagal: Kategori tidak ada atau plat nomor duplikat." << endl;
         dealokasiKendaraan(C);
     } else {
@@ -105,36 +105,36 @@ void tambahKendaraan(adrParent P, adrChild C) {
 }
 
 adrChild cariKendaraan(adrParent P, string platNomor) {
-    if (P == Nil) {
-        return Nil;
+    if (P == nullptr) {
+        return nullptr;
     }
     adrChild C = P->firstChild;
-    while (C != Nil) {
+    while (C != nullptr) {
         if (C->info.platNomor == platNomor) {
             return C;
         }
         C = C->next;
     }
-    return Nil;
+    return nullptr;
 }
 
 void hapusKendaraan(adrParent P, string platNomor) {
     adrChild C, prev;
 
-    if (P == Nil || P->firstChild == Nil) {
+    if (P == nullptr || P->firstChild == nullptr) {
         cout << "Data kendaraan kosong." << endl;
     } else {
         C = P->firstChild;
-        prev = Nil;
-        while (C != Nil && C->info.platNomor != platNomor) {
+        prev = nullptr;
+        while (C != nullptr && C->info.platNomor != platNomor) {
             prev = C;
             C = C->next;
         }
 
-        if (C == Nil) {
+        if (C == nullptr) {
             cout << "Kendaraan tidak ditemukan." << endl;
         } else {
-            if (prev == Nil) {
+            if (prev == nullptr) {
                 P->firstChild = C->next;
             } else {
                 prev->next = C->next;
@@ -157,14 +157,14 @@ int hitungHargaSewa(infotypeKendaraan k) {
 
 void tampilKendaraan(adrParent P) {
     adrChild C;
-    if (P == Nil) {
+    if (P == nullptr) {
         cout << "Kategori tidak ditemukan." << endl;
     } else {
         C = P->firstChild;
-        if (C == Nil) {
+        if (C == nullptr) {
             cout << "   (Belum ada kendaraan)" << endl;
         } else {
-            while (C != Nil) {
+            while (C != nullptr) {
                 cout << "   -> " << C->info.platNomor
                      << " | " << C->info.namaKendaraan
                      << " | Rp" << hitungHargaSewa(C->info) << "/hari"
@@ -177,10 +177,10 @@ void tampilKendaraan(adrParent P) {
 
 void tampilSemuaData(ListParent L) {
     adrParent P = L.first;
-    if (P == Nil) {
+    if (P == nullptr) {
         cout << "Data rental masih kosong." << endl;
     } else {
-        while (P != Nil) {
+        while (P != nullptr) {
             cout << endl << "[" << P->info.idKategori << "] " << P->info.namaKategori << endl;
             tampilKendaraan(P);
             P = P->next;
@@ -190,7 +190,7 @@ void tampilSemuaData(ListParent L) {
 
 int sewaKendaraan(adrParent P, string platNomor) {
     adrChild C = cariKendaraan(P, platNomor);
-    if (C == Nil) {
+    if (C == nullptr) {
         return 0;
     }
 
@@ -202,30 +202,80 @@ int sewaKendaraan(adrParent P, string platNomor) {
     return 1;
 }
 
-void rekomendasiBudget(ListParent L, int budget) {
-    bool ketemu = false;
-    adrParent P = L.first;
+void simulasiPaketSewa(ListParent L) {
+    int jumlahUnit, durasi, i, tarif, subtotal, totalAwal, unitValid;
+    int diskonDurasi, diskonUnit, totalPersen, potongan, totalAkhir;
+    string plat;
+    adrParent P;
     adrChild C;
-    int tarif;
 
-    cout << endl << "=== REKOMENDASI BUDGET <= Rp" << budget << "/hari ===" << endl;
-    while (P != Nil) {
-        C = P->firstChild;
-        while (C != Nil) {
-            tarif = hitungHargaSewa(C->info);
-            if (tarif <= budget) {
-                cout << "-> [" << P->info.namaKategori << "] "
-                     << C->info.platNomor << " | " << C->info.namaKendaraan
-                     << " | Rp" << tarif << "/hari"
-                     << " | Kondisi: " << C->info.kondisi << "/100" << endl;
-                ketemu = true;
+    if (L.first == nullptr) {
+        cout << "Data rental masih kosong." << endl;
+    } else {
+        cout << "Jumlah unit yang ingin disewa : ";
+        cin >> jumlahUnit;
+        cout << "Lama sewa (hari)              : ";
+        cin >> durasi;
+
+        if (jumlahUnit <= 0 || durasi <= 0) {
+            cout << "Jumlah unit dan lama sewa harus lebih dari 0." << endl;
+        } else {
+            totalAwal = 0;
+            unitValid = 0;
+
+            cout << endl << "=== RINCIAN SIMULASI PAKET SEWA ===" << endl;
+            for (i = 1; i <= jumlahUnit; i++) {
+                cout << "Plat Nomor unit ke-" << i << " : ";
+                cin >> plat;
+
+                P = L.first;
+                C = nullptr;
+                while (P != nullptr && C == nullptr) {
+                    C = cariKendaraan(P, plat);
+                    if (C == nullptr) {
+                        P = P->next;
+                    }
+                }
+
+                if (C == nullptr) {
+                    cout << "-> Plat " << plat << " tidak ditemukan." << endl;
+                } else {
+                    tarif = hitungHargaSewa(C->info);
+                    subtotal = tarif * durasi;
+                    totalAwal = totalAwal + subtotal;
+                    unitValid++;
+                    cout << "-> [" << P->info.namaKategori << "] " << C->info.namaKendaraan
+                         << " | Rp" << tarif << "/hari x " << durasi
+                         << " hari = Rp" << subtotal << endl;
+                }
             }
-            C = C->next;
-        }
-        P = P->next;
-    }
 
-    if (!ketemu) {
-        cout << "Tidak ada kendaraan yang sesuai dengan budget tersebut." << endl;
+            if (unitValid == 0) {
+                cout << endl << "Tidak ada kendaraan valid yang dipilih." << endl;
+            } else {
+                diskonDurasi = 0;
+                diskonUnit = 0;
+
+                if (durasi >= 3) {
+                    diskonDurasi = 10;
+                }
+                if (unitValid >= 2) {
+                    diskonUnit = 15;
+                }
+
+                totalPersen = diskonDurasi + diskonUnit;
+                potongan = (totalAwal * totalPersen) / 100;
+                totalAkhir = totalAwal - potongan;
+
+                cout << endl << "=== RINGKASAN BIAYA ===" << endl;
+                cout << "Total Unit Valid     : " << unitValid << " unit" << endl;
+                cout << "Lama Sewa            : " << durasi << " hari" << endl;
+                cout << "Total Sebelum Diskon : Rp" << totalAwal << endl;
+                cout << "Diskon Durasi (>=3h) : " << diskonDurasi << "%" << endl;
+                cout << "Diskon Unit (>=2u)   : " << diskonUnit << "%" << endl;
+                cout << "Total Potongan (" << totalPersen << "%) : Rp" << potongan << endl;
+                cout << "Total Biaya Akhir    : Rp" << totalAkhir << endl;
+            }
+        }
     }
 }

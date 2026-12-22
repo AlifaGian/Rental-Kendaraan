@@ -2,7 +2,6 @@
 #define RENTAL_H_INCLUDED
 
 #include <iostream>
-#define Nil NULL
 
 using namespace std;
 
@@ -59,6 +58,6 @@ void tampilSemuaData(ListParent L);
 
 int hitungHargaSewa(infotypeKendaraan k);
 int sewaKendaraan(adrParent P, string platNomor);
-void rekomendasiBudget(ListParent L, int budget);
+void simulasiPaketSewa(ListParent L);
 
-#endif // RENTAL_H_INCLUDED
+#endif

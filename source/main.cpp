@@ -14,7 +14,7 @@ int main() {
     ListParent L;
     adrParent k1, k2, k3, P;
     adrChild C;
-    int pilih, harga, kondisi, budget, bayar, kondisiSesudah, s;
+    int pilih, harga, kondisi, bayar, kondisiSesudah, s;
     string idKat, namaKat, plat, namaKend, nama;
 
     inisialisasiRental(L);
@@ -46,7 +46,7 @@ int main() {
              << "8.  Cari Kendaraan" << endl
              << "9.  Hapus Kendaraan" << endl
              << "10. Sewa Kendaraan" << endl
-             << "11. Rekomendasi Berdasarkan Budget" << endl
+             << "11. Simulasi Paket Sewa" << endl
              << "0.  Keluar" << endl
              << "Pilih: ";
         cin >> pilih;
@@ -70,7 +70,7 @@ int main() {
 
             case 4:
                 P = pilihKategori(L);
-                if (P != Nil) {
+                if (P != nullptr) {
                     cout << "Ditemukan: [" << P->info.idKategori << "] " << P->info.namaKategori << endl;
                 } else {
                     cout << "Kategori tidak ditemukan." << endl;
@@ -85,7 +85,7 @@ int main() {
 
             case 6:
                 P = pilihKategori(L);
-                if (P == Nil) {
+                if (P == nullptr) {
                     cout << "Kategori tidak ditemukan." << endl;
                 } else {
                     cout << "Plat Nomor       : ";
@@ -110,13 +110,13 @@ int main() {
 
             case 8:
                 P = pilihKategori(L);
-                if (P == Nil) {
+                if (P == nullptr) {
                     cout << "Kategori tidak ditemukan." << endl;
                 } else {
                     cout << "Plat Nomor yang dicari: ";
                     cin >> plat;
                     C = cariKendaraan(P, plat);
-                    if (C != Nil) {
+                    if (C != nullptr) {
                         cout << "Ditemukan: " << C->info.platNomor
                              << " | " << C->info.namaKendaraan
                              << " | Rp" << hitungHargaSewa(C->info) << "/hari"
@@ -129,7 +129,7 @@ int main() {
 
             case 9:
                 P = pilihKategori(L);
-                if (P == Nil) {
+                if (P == nullptr) {
                     cout << "Kategori tidak ditemukan." << endl;
                 } else {
                     cout << "Plat Nomor yang dihapus: ";
@@ -140,13 +140,13 @@ int main() {
 
             case 10:
                 P = pilihKategori(L);
-                if (P == Nil) {
+                if (P == nullptr) {
                     cout << "Kategori tidak ditemukan." << endl;
                 } else {
                     cout << "Plat Nomor yang disewa: ";
                     cin >> plat;
                     C = cariKendaraan(P, plat);
-                    if (C == Nil) {
+                    if (C == nullptr) {
                         cout << "Kendaraan tidak ditemukan." << endl;
                     } else {
                         nama = C->info.namaKendaraan;
@@ -166,9 +166,7 @@ int main() {
                 break;
 
             case 11:
-                cout << "Masukkan budget maksimal/hari: Rp";
-                cin >> budget;
-                rekomendasiBudget(L, budget);
+                simulasiPaketSewa(L);
                 break;
 
             case 0:
