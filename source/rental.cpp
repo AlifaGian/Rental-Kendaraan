@@ -203,13 +203,26 @@ int sewaKendaraan(adrParent P, string platNomor) {
 }
 
 void paketSewa(ListParent L) {
-    int jumlahUnit, durasi, i, percobaan, tarif, subtotal, totalAwal, unitValid;
+    int jumlahUnit, durasi, i, j, percobaan, tarif, subtotal, totalAwal, unitValid, totalArmada;
     int diskonDurasi, diskonUnit, totalPersen, potongan, totalAkhir;
     string plat;
+    string platDipilih[100];
+    bool sudahDipilih, valid;
     adrParent P;
     adrChild C;
 
-    if (L.first == Nil) {
+    totalArmada = 0;
+    P = L.first;
+    while (P != Nil) {
+        C = P->firstChild;
+        while (C != Nil) {
+            totalArmada++;
+            C = C->next;
+        }
+        P = P->next;
+    }
+
+    if (L.first == Nil || totalArmada == 0) {
         cout << "Data rental masih kosong." << endl;
     } else {
         cout << "Jumlah unit yang ingin disewa : ";
@@ -219,6 +232,8 @@ void paketSewa(ListParent L) {
 
         if (jumlahUnit <= 0 || durasi <= 0) {
             cout << "Jumlah unit dan lama sewa harus lebih dari 0." << endl;
+        } else if (jumlahUnit > totalArmada) {
+            cout << "Jumlah unit melebihi total kendaraan yang tersedia (" << totalArmada << " unit)." << endl;
         } else {
             totalAwal = 0;
             unitValid = 0;
@@ -226,9 +241,10 @@ void paketSewa(ListParent L) {
             cout << endl << "=== RINCIAN PAKET SEWA ===" << endl;
             for (i = 1; i <= jumlahUnit; i++) {
                 percobaan = 0;
+                valid = false;
                 C = Nil;
 
-                while (percobaan < 3 && C == Nil) {
+                while (percobaan < 3 && !valid) {
                     if (percobaan == 0) {
                         cout << "Plat Nomor unit ke-" << i << " : ";
                     } else {
@@ -236,26 +252,45 @@ void paketSewa(ListParent L) {
                     }
                     cin >> plat;
 
-                    P = L.first;
-                    C = Nil;
-                    while (P != Nil && C == Nil) {
-                        C = cariKendaraan(P, plat);
-                        if (C == Nil) {
-                            P = P->next;
+                    sudahDipilih = false;
+                    for (j = 0; j < unitValid; j++) {
+                        if (platDipilih[j] == plat) {
+                            sudahDipilih = true;
                         }
                     }
 
-                    if (C == Nil) {
+                    if (sudahDipilih) {
                         percobaan++;
                         if (percobaan < 3) {
-                            cout << "-> Plat " << plat << " tidak ditemukan. Silakan coba lagi." << endl;
+                            cout << "-> Plat " << plat << " sudah dipilih sebelumnya. Silakan masukkan plat lain." << endl;
                         } else {
-                            cout << "-> Plat tidak valid 3 kali. Unit ke-" << i << " tidak dimasukkan ke paket." << endl;
+                            cout << "-> Input tidak valid 3 kali. Unit ke-" << i << " tidak dimasukkan ke paket." << endl;
+                        }
+                    } else {
+                        P = L.first;
+                        C = Nil;
+                        while (P != Nil && C == Nil) {
+                            C = cariKendaraan(P, plat);
+                            if (C == Nil) {
+                                P = P->next;
+                            }
+                        }
+
+                        if (C == Nil) {
+                            percobaan++;
+                            if (percobaan < 3) {
+                                cout << "-> Plat " << plat << " tidak ditemukan. Silakan coba lagi." << endl;
+                            } else {
+                                cout << "-> Input tidak valid 3 kali. Unit ke-" << i << " tidak dimasukkan ke paket." << endl;
+                            }
+                        } else {
+                            valid = true;
                         }
                     }
                 }
 
-                if (C != Nil) {
+                if (valid) {
+                    platDipilih[unitValid] = plat;
                     tarif = hitungHargaSewa(C->info);
                     subtotal = tarif * durasi;
                     totalAwal = totalAwal + subtotal;
