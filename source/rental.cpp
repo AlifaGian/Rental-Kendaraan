@@ -203,7 +203,7 @@ int sewaKendaraan(adrParent P, string platNomor) {
 }
 
 void paketSewa(ListParent L) {
-    int jumlahUnit, durasi, i, j, percobaan, tarif, subtotal, totalAwal, unitValid, totalArmada;
+    int jumlahUnit, durasi, i, j, percobaan, tarif, subtotal, totalAwal, unitValid, totalKendaraan;
     int diskonDurasi, diskonUnit, totalPersen, potongan, totalAkhir;
     string plat;
     string platDipilih[100];
@@ -211,18 +211,18 @@ void paketSewa(ListParent L) {
     adrParent P;
     adrChild C;
 
-    totalArmada = 0;
+    totalKendaraan = 0;
     P = L.first;
     while (P != nullptr) {
         C = P->firstChild;
         while (C != nullptr) {
-            totalArmada++;
+            totalKendaraan++;
             C = C->next;
         }
         P = P->next;
     }
 
-    if (L.first == nullptr || totalArmada == 0) {
+    if (L.first == nullptr || totalKendaraan == 0) {
         cout << "Data rental masih kosong." << endl;
     } else {
         cout << "Jumlah unit yang ingin disewa : ";
@@ -232,13 +232,13 @@ void paketSewa(ListParent L) {
 
         if (jumlahUnit <= 0 || durasi <= 0) {
             cout << "Jumlah unit dan lama sewa harus lebih dari 0." << endl;
-        } else if (jumlahUnit > totalArmada) {
-            cout << "Jumlah unit melebihi total kendaraan yang tersedia (" << totalArmada << " unit)." << endl;
+        } else if (jumlahUnit > totalKendaraan) {
+            cout << "Jumlah unit melebihi total kendaraan yang tersedia (" << totalKendaraan << " unit)." << endl;
         } else {
             totalAwal = 0;
             unitValid = 0;
 
-            cout << endl << "=== RINCIAN PAKET SEWA ===" << endl;
+            cout << endl << "=== RINCIAN SIMULASI PAKET SEWA ===" << endl;
             for (i = 1; i <= jumlahUnit; i++) {
                 percobaan = 0;
                 valid = false;
