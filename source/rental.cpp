@@ -213,16 +213,16 @@ void paketSewa(ListParent L) {
 
     totalArmada = 0;
     P = L.first;
-    while (P != Nil) {
+    while (P != nullptr) {
         C = P->firstChild;
-        while (C != Nil) {
+        while (C != nullptr) {
             totalArmada++;
             C = C->next;
         }
         P = P->next;
     }
 
-    if (L.first == Nil || totalArmada == 0) {
+    if (L.first == nullptr || totalArmada == 0) {
         cout << "Data rental masih kosong." << endl;
     } else {
         cout << "Jumlah unit yang ingin disewa : ";
@@ -242,7 +242,7 @@ void paketSewa(ListParent L) {
             for (i = 1; i <= jumlahUnit; i++) {
                 percobaan = 0;
                 valid = false;
-                C = Nil;
+                C = nullptr;
 
                 while (percobaan < 3 && !valid) {
                     if (percobaan == 0) {
@@ -268,15 +268,15 @@ void paketSewa(ListParent L) {
                         }
                     } else {
                         P = L.first;
-                        C = Nil;
-                        while (P != Nil && C == Nil) {
+                        C = nullptr;
+                        while (P != nullptr && C == nullptr) {
                             C = cariKendaraan(P, plat);
-                            if (C == Nil) {
+                            if (C == nullptr) {
                                 P = P->next;
                             }
                         }
 
-                        if (C == Nil) {
+                        if (C == nullptr) {
                             percobaan++;
                             if (percobaan < 3) {
                                 cout << "-> Plat " << plat << " tidak ditemukan. Silakan coba lagi." << endl;
