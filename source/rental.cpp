@@ -202,14 +202,14 @@ int sewaKendaraan(adrParent P, string platNomor) {
     return 1;
 }
 
-void simulasiPaketSewa(ListParent L) {
-    int jumlahUnit, durasi, i, tarif, subtotal, totalAwal, unitValid;
+void paketSewa(ListParent L) {
+    int jumlahUnit, durasi, i, percobaan, tarif, subtotal, totalAwal, unitValid;
     int diskonDurasi, diskonUnit, totalPersen, potongan, totalAkhir;
     string plat;
     adrParent P;
     adrChild C;
 
-    if (L.first == nullptr) {
+    if (L.first == Nil) {
         cout << "Data rental masih kosong." << endl;
     } else {
         cout << "Jumlah unit yang ingin disewa : ";
@@ -223,23 +223,39 @@ void simulasiPaketSewa(ListParent L) {
             totalAwal = 0;
             unitValid = 0;
 
-            cout << endl << "=== RINCIAN SIMULASI PAKET SEWA ===" << endl;
+            cout << endl << "=== RINCIAN PAKET SEWA ===" << endl;
             for (i = 1; i <= jumlahUnit; i++) {
-                cout << "Plat Nomor unit ke-" << i << " : ";
-                cin >> plat;
+                percobaan = 0;
+                C = Nil;
 
-                P = L.first;
-                C = nullptr;
-                while (P != nullptr && C == nullptr) {
-                    C = cariKendaraan(P, plat);
-                    if (C == nullptr) {
-                        P = P->next;
+                while (percobaan < 3 && C == Nil) {
+                    if (percobaan == 0) {
+                        cout << "Plat Nomor unit ke-" << i << " : ";
+                    } else {
+                        cout << "Masukkan ulang Plat Nomor unit ke-" << i << " (percobaan " << percobaan + 1 << "/3) : ";
+                    }
+                    cin >> plat;
+
+                    P = L.first;
+                    C = Nil;
+                    while (P != Nil && C == Nil) {
+                        C = cariKendaraan(P, plat);
+                        if (C == Nil) {
+                            P = P->next;
+                        }
+                    }
+
+                    if (C == Nil) {
+                        percobaan++;
+                        if (percobaan < 3) {
+                            cout << "-> Plat " << plat << " tidak ditemukan. Silakan coba lagi." << endl;
+                        } else {
+                            cout << "-> Plat tidak valid 3 kali. Unit ke-" << i << " tidak dimasukkan ke paket." << endl;
+                        }
                     }
                 }
 
-                if (C == nullptr) {
-                    cout << "-> Plat " << plat << " tidak ditemukan." << endl;
-                } else {
+                if (C != Nil) {
                     tarif = hitungHargaSewa(C->info);
                     subtotal = tarif * durasi;
                     totalAwal = totalAwal + subtotal;

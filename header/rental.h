@@ -58,6 +58,6 @@ void tampilSemuaData(ListParent L);
 
 int hitungHargaSewa(infotypeKendaraan k);
 int sewaKendaraan(adrParent P, string platNomor);
-void simulasiPaketSewa(ListParent L);
+void paketSewa(ListParent L);
 
 #endif

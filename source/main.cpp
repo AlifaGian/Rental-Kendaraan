@@ -46,7 +46,7 @@ int main() {
              << "8.  Cari Kendaraan" << endl
              << "9.  Hapus Kendaraan" << endl
              << "10. Sewa Kendaraan" << endl
-             << "11. Simulasi Paket Sewa" << endl
+             << "11. Paket Sewa" << endl
              << "0.  Keluar" << endl
              << "Pilih: ";
         cin >> pilih;
@@ -166,7 +166,7 @@ int main() {
                 break;
 
             case 11:
-                simulasiPaketSewa(L);
+                paketSewa(L);
                 break;
 
             case 0:
