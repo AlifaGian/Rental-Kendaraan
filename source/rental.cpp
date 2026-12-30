@@ -108,25 +108,25 @@ adrChild cariKendaraan(adrParent P, string platNomor) {
 }
 
 void hapusKendaraan(adrParent P, string platNomor) {
-    adrChild C, prev;
+    adrChild C, Q;
 
     if (P == nullptr || P->firstChild == nullptr) {
         cout << "Data kendaraan kosong." << endl;
     } else {
         C = P->firstChild;
-        prev = nullptr;
+        Q = nullptr;
         while (C != nullptr && C->info.platNomor != platNomor) {
-            prev = C;
+            Q = C;
             C = C->next;
         }
 
         if (C == nullptr) {
             cout << "Kendaraan tidak ditemukan." << endl;
         } else {
-            if (prev == nullptr) {
+            if (Q == nullptr) {
                 P->firstChild = C->next;
             } else {
-                prev->next = C->next;
+                Q->next = C->next;
             }
             cout << "Kendaraan " << C->info.namaKendaraan << " berhasil dihapus." << endl;
         }
