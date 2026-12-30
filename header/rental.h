@@ -41,14 +41,12 @@ struct ListParent {
 void inisialisasiRental(ListParent &L);
 
 adrParent buatKategori(string idKategori, string namaKategori);
-void dealokasiKategori(adrParent P);
 void tambahKategori(ListParent &L, adrParent P);
 adrParent cariKategori(ListParent L, string idKategori);
 void hapusKategori(ListParent &L, string idKategori);
 void tampilKategori(ListParent L);
 
 adrChild buatKendaraan(string platNomor, string namaKendaraan, int hargaDasar, int kondisi);
-void dealokasiKendaraan(adrChild C);
 void tambahKendaraan(adrParent P, adrChild C);
 adrChild cariKendaraan(adrParent P, string platNomor);
 void hapusKendaraan(adrParent P, string platNomor);

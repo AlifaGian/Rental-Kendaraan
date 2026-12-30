@@ -13,14 +13,9 @@ adrParent buatKategori(string idKategori, string namaKategori) {
     return P;
 }
 
-void dealokasiKategori(adrParent P) {
-    delete P;
-}
-
 void tambahKategori(ListParent &L, adrParent P) {
     if (cariKategori(L, P->info.idKategori) != nullptr) {
         cout << "Gagal: ID Kategori sudah ada." << endl;
-        dealokasiKategori(P);
     } else {
         P->next = L.first;
         L.first = P;
@@ -54,7 +49,6 @@ void hapusKategori(ListParent &L, string idKategori) {
         while (P->firstChild != nullptr) {
             temp = P->firstChild;
             P->firstChild = temp->next;
-            dealokasiKendaraan(temp);
         }
 
         if (prev == nullptr) {
@@ -64,7 +58,6 @@ void hapusKategori(ListParent &L, string idKategori) {
         }
 
         cout << "Kategori " << P->info.namaKategori << " berhasil dihapus." << endl;
-        dealokasiKategori(P);
     }
 }
 
@@ -90,14 +83,10 @@ adrChild buatKendaraan(string platNomor, string namaKendaraan, int hargaDasar, i
     return C;
 }
 
-void dealokasiKendaraan(adrChild C) {
-    delete C;
-}
 
 void tambahKendaraan(adrParent P, adrChild C) {
     if (P == nullptr || cariKendaraan(P, C->info.platNomor) != nullptr) {
         cout << "Gagal: Kategori tidak ada atau plat nomor duplikat." << endl;
-        dealokasiKendaraan(C);
     } else {
         C->next = P->firstChild;
         P->firstChild = C;
@@ -140,7 +129,6 @@ void hapusKendaraan(adrParent P, string platNomor) {
                 prev->next = C->next;
             }
             cout << "Kendaraan " << C->info.namaKendaraan << " berhasil dihapus." << endl;
-            dealokasiKendaraan(C);
         }
     }
 }
