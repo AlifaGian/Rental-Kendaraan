@@ -35,11 +35,11 @@ adrParent cariKategori(ListParent L, string idKategori) {
 
 void hapusKategori(ListParent &L, string idKategori) {
     adrParent P = L.first;
-    adrParent prev = nullptr;
+    adrParent Q = nullptr;
     adrChild temp;
 
     while (P != nullptr && P->info.idKategori != idKategori) {
-        prev = P;
+        Q = P;
         P = P->next;
     }
 
@@ -51,10 +51,10 @@ void hapusKategori(ListParent &L, string idKategori) {
             P->firstChild = temp->next;
         }
 
-        if (prev == nullptr) {
+        if (Q == nullptr) {
             L.first = P->next;
         } else {
-            prev->next = P->next;
+            Q->next = P->next;
         }
 
         cout << "Kategori " << P->info.namaKategori << " berhasil dihapus." << endl;
