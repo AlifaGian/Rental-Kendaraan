@@ -211,8 +211,17 @@ void paketSewa(ListParent L, string platDipilih[], int unitValid, int durasi) {
              << " hari = Rp" << subtotal << endl;
     }
 
-    int diskonDurasi = (durasi >= 3) ? 10 : 0;
-    int diskonUnit = (unitValid >= 2) ? 15 : 0;
+    int diskonDurasi = 0;
+    int diskonUnit = 0;
+
+    if (durasi >= 3) {
+        diskonDurasi = 10;
+    }
+    
+    if (unitValid >= 2) {
+        diskonUnit = 15;
+    }
+
     int totalPersen = diskonDurasi + diskonUnit;
     int potongan = (totalAwal * totalPersen) / 100;
     int totalAkhir = totalAwal - potongan;
