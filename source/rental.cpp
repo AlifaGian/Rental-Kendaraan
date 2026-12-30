@@ -190,131 +190,39 @@ int sewaKendaraan(adrParent P, string platNomor) {
     return 1;
 }
 
-void paketSewa(ListParent L) {
-    int jumlahUnit, durasi, i, j, percobaan, tarif, subtotal, totalAwal, unitValid, totalKendaraan;
-    int diskonDurasi, diskonUnit, totalPersen, potongan, totalAkhir;
-    string plat;
-    string platDipilih[100];
-    bool sudahDipilih, valid;
-    adrParent P;
-    adrChild C;
+void paketSewa(ListParent L, string platDipilih[], int unitValid, int durasi) {
+    int totalAwal = 0;
 
-    totalKendaraan = 0;
-    P = L.first;
-    while (P != nullptr) {
-        C = P->firstChild;
-        while (C != nullptr) {
-            totalKendaraan++;
-            C = C->next;
-        }
-        P = P->next;
-    }
-
-    if (L.first == nullptr || totalKendaraan == 0) {
-        cout << "Data rental masih kosong." << endl;
-    } else {
-        cout << "Jumlah unit yang ingin disewa : ";
-        cin >> jumlahUnit;
-        cout << "Lama sewa (hari)              : ";
-        cin >> durasi;
-
-        if (jumlahUnit <= 0 || durasi <= 0) {
-            cout << "Jumlah unit dan lama sewa harus lebih dari 0." << endl;
-        } else if (jumlahUnit > totalKendaraan) {
-            cout << "Jumlah unit melebihi total kendaraan yang tersedia (" << totalKendaraan << " unit)." << endl;
-        } else {
-            totalAwal = 0;
-            unitValid = 0;
-
-            cout << endl << "=== RINCIAN SIMULASI PAKET SEWA ===" << endl;
-            for (i = 1; i <= jumlahUnit; i++) {
-                percobaan = 0;
-                valid = false;
-                C = nullptr;
-
-                while (percobaan < 3 && !valid) {
-                    if (percobaan == 0) {
-                        cout << "Plat Nomor unit ke-" << i << " : ";
-                    } else {
-                        cout << "Masukkan ulang Plat Nomor unit ke-" << i << " (percobaan " << percobaan + 1 << "/3) : ";
-                    }
-                    cin >> plat;
-
-                    sudahDipilih = false;
-                    for (j = 0; j < unitValid; j++) {
-                        if (platDipilih[j] == plat) {
-                            sudahDipilih = true;
-                        }
-                    }
-
-                    if (sudahDipilih) {
-                        percobaan++;
-                        if (percobaan < 3) {
-                            cout << "-> Plat " << plat << " sudah dipilih sebelumnya. Silakan masukkan plat lain." << endl;
-                        } else {
-                            cout << "-> Input tidak valid 3 kali. Unit ke-" << i << " tidak dimasukkan ke paket." << endl;
-                        }
-                    } else {
-                        P = L.first;
-                        C = nullptr;
-                        while (P != nullptr && C == nullptr) {
-                            C = cariKendaraan(P, plat);
-                            if (C == nullptr) {
-                                P = P->next;
-                            }
-                        }
-
-                        if (C == nullptr) {
-                            percobaan++;
-                            if (percobaan < 3) {
-                                cout << "-> Plat " << plat << " tidak ditemukan. Silakan coba lagi." << endl;
-                            } else {
-                                cout << "-> Input tidak valid 3 kali. Unit ke-" << i << " tidak dimasukkan ke paket." << endl;
-                            }
-                        } else {
-                            valid = true;
-                        }
-                    }
-                }
-
-                if (valid) {
-                    platDipilih[unitValid] = plat;
-                    tarif = hitungHargaSewa(C->info);
-                    subtotal = tarif * durasi;
-                    totalAwal = totalAwal + subtotal;
-                    unitValid++;
-                    cout << "-> [" << P->info.namaKategori << "] " << C->info.namaKendaraan
-                         << " | Rp" << tarif << "/hari x " << durasi
-                         << " hari = Rp" << subtotal << endl;
-                }
-            }
-
-            if (unitValid == 0) {
-                cout << endl << "Tidak ada kendaraan valid yang dipilih." << endl;
-            } else {
-                diskonDurasi = 0;
-                diskonUnit = 0;
-
-                if (durasi >= 3) {
-                    diskonDurasi = 10;
-                }
-                if (unitValid >= 2) {
-                    diskonUnit = 15;
-                }
-
-                totalPersen = diskonDurasi + diskonUnit;
-                potongan = (totalAwal * totalPersen) / 100;
-                totalAkhir = totalAwal - potongan;
-
-                cout << endl << "=== RINGKASAN BIAYA ===" << endl;
-                cout << "Total Unit Valid     : " << unitValid << " unit" << endl;
-                cout << "Lama Sewa            : " << durasi << " hari" << endl;
-                cout << "Total Sebelum Diskon : Rp" << totalAwal << endl;
-                cout << "Diskon Durasi (>=3h) : " << diskonDurasi << "%" << endl;
-                cout << "Diskon Unit (>=2u)   : " << diskonUnit << "%" << endl;
-                cout << "Total Potongan (" << totalPersen << "%) : Rp" << potongan << endl;
-                cout << "Total Biaya Akhir    : Rp" << totalAkhir << endl;
+    cout << endl << "=== RINCIAN SIMULASI PAKET SEWA ===" << endl;
+    for (int i = 0; i < unitValid; i++) {
+        adrParent P = L.first;
+        adrChild C = nullptr;
+        while (P != nullptr && C == nullptr) {
+            C = cariKendaraan(P, platDipilih[i]);
+            if (C == nullptr) {
+                P = P->next;
             }
         }
+        int tarif = hitungHargaSewa(C->info);
+        int subtotal = tarif * durasi;
+        totalAwal += subtotal;
+        cout << "-> [" << P->info.namaKategori << "] " << C->info.namaKendaraan
+             << " | Rp" << tarif << "/hari x " << durasi
+             << " hari = Rp" << subtotal << endl;
     }
+
+    int diskonDurasi = (durasi >= 3) ? 10 : 0;
+    int diskonUnit = (unitValid >= 2) ? 15 : 0;
+    int totalPersen = diskonDurasi + diskonUnit;
+    int potongan = (totalAwal * totalPersen) / 100;
+    int totalAkhir = totalAwal - potongan;
+
+    cout << endl << "=== RINGKASAN BIAYA ===" << endl;
+    cout << "Total Unit Valid     : " << unitValid << " unit" << endl;
+    cout << "Lama Sewa            : " << durasi << " hari" << endl;
+    cout << "Total Sebelum Diskon : Rp" << totalAwal << endl;
+    cout << "Diskon Durasi (>=3h) : " << diskonDurasi << "%" << endl;
+    cout << "Diskon Unit (>=2u)   : " << diskonUnit << "%" << endl;
+    cout << "Total Potongan (" << totalPersen << "%) : Rp" << potongan << endl;
+    cout << "Total Biaya Akhir    : Rp" << totalAkhir << endl;
 }

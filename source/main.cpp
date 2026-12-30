@@ -16,6 +16,9 @@ int main() {
     adrChild C;
     int pilih, harga, kondisi, bayar, kondisiSesudah, s;
     string idKat, namaKat, plat, namaKend, nama;
+    int jumlahUnit, durasi, totalKendaraan, unitValid, percobaan;
+    string platDipilih[100];
+    bool sudahDipilih, valid;
 
     inisialisasiRental(L);
 
@@ -166,7 +169,95 @@ int main() {
                 break;
 
             case 11:
-                paketSewa(L);
+                totalKendaraan = 0;
+                P = L.first;
+                while (P != nullptr) {
+                    C = P->firstChild;
+                    while (C != nullptr) {
+                        totalKendaraan++;
+                        C = C->next;
+                    }
+                    P = P->next;
+                }
+
+                if (L.first == nullptr || totalKendaraan == 0) {
+                    cout << "Data rental masih kosong." << endl;
+                } else {
+                    cout << "Jumlah unit yang ingin disewa : ";
+                    cin >> jumlahUnit;
+                    cout << "Lama sewa (hari)              : ";
+                    cin >> durasi;
+
+                    if (jumlahUnit <= 0 || durasi <= 0) {
+                        cout << "Jumlah unit dan lama sewa harus lebih dari 0." << endl;
+                    } else if (jumlahUnit > totalKendaraan) {
+                        cout << "Jumlah unit melebihi total kendaraan yang tersedia (" << totalKendaraan << " unit)." << endl;
+                    } else {
+                        unitValid = 0;
+                        for (int i = 1; i <= jumlahUnit; i++) {
+                            percobaan = 0;
+                            valid = false;
+
+                            while (percobaan < 3 && !valid) {
+                                if (percobaan == 0) {
+                                    cout << "Plat Nomor unit ke-" << i << " : ";
+                                } else {
+                                    cout << "Masukkan ulang Plat Nomor unit ke-" << i << " (percobaan " << percobaan + 1 << "/3) : ";
+                                }
+                                cin >> plat;
+
+                                sudahDipilih = false;
+                                for (int j = 0; j < unitValid; j++) {
+                                    if (platDipilih[j] == plat) {
+                                        sudahDipilih = true;
+                                    }
+                                }
+
+                                if (sudahDipilih) {
+                                    percobaan++;
+                                    cout << "-> Plat " << plat << " sudah dipilih sebelumnya. ";
+                                    if (percobaan < 3) {
+                                        cout << "Silakan masukkan plat lain." << endl;
+                                    } else {
+                                        cout << "Gagal 3 kali, unit dilewati." << endl;
+                                    }
+                                } else {
+                                    P = L.first;
+                                    C = nullptr;
+                                    while (P != nullptr && C == nullptr) {
+                                        C = cariKendaraan(P, plat);
+                                        if (C == nullptr) {
+                                            P = P->next;
+                                        }
+                                    }
+
+                                    if (C == nullptr) {
+                                        percobaan++;
+                                        cout << "-> Plat " << plat << " tidak ditemukan. ";
+                                        if (percobaan < 3) {
+                                            cout << "Silakan coba lagi." << endl;
+                                        } else {
+                                            cout << "Gagal 3 kali, unit dilewati." << endl;
+                                        }
+                                    } else {
+                                        valid = true;
+                                    }
+                                }
+                            }
+
+                            if (valid) {
+                                platDipilih[unitValid] = plat;
+                                unitValid++;
+                            }
+                        }
+
+                        if (unitValid == 0) {
+                            cout << endl << "Tidak ada kendaraan valid yang dipilih." << endl;
+                        } else {
+                            paketSewa(L, platDipilih, unitValid, durasi);
+                        }
+                    }
+                }
                 break;
 
             case 0:
